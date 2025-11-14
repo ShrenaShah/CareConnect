@@ -30,14 +30,6 @@ app.use('/api/auth', authRoutes)
 app.use('/api/issues', issueRoutes)
 app.use('/api/comments', commentRoutes)
 
-// Serve static files from frontend build (production)
-if (process.env.NODE_ENV === 'production') {
-  app.use(express.static(path.join(__dirname, '../Frontend/dist')))
-  
-  app.get('*', (req, res) => {
-    res.sendFile(path.join(__dirname, '../Frontend/dist/index.html'))
-  })
-}
 
 // Error handling middleware
 app.use((err, req, res, next) => {
