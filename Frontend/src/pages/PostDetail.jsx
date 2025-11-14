@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react'
-import { useParams } from 'react-router-dom'
+import { useParams, useNavigate } from 'react-router-dom'
 import api from '../api/axios'
 
 export default function PostDetail(){
@@ -22,6 +22,24 @@ export default function PostDetail(){
     fetch()
   },[id])
 
+  const navigate = useNavigate()
+
+  const currentUser = JSON.parse(localStorage.getItem('user') || 'null')
+
+  const handleDelete = async () => {
+    if(!confirm('Delete this post?')) return
+    try{
+      await api.delete(`/issues/${id}`)
+      navigate('/posts')
+    }catch(err){
+      console.error(err)
+    }
+  }
+
+  const handleEdit = () => {
+    navigate(`/posts/edit/${id}`)
+  }
+
   const handleComment = async (e)=>{
     e.preventDefault()
     try{
@@ -37,8 +55,18 @@ export default function PostDetail(){
 
   return (
     <div className="max-w-3xl mx-auto bg-white p-6 rounded shadow">
-      <h2 className="text-2xl font-bold mb-2">{post.title}</h2>
-      <div className="text-sm text-gray-600 mb-4">{post.category} • Posted by {post.user?.name || 'Unknown'}</div>
+      <div className="flex justify-between items-start">
+        <div>
+          <h2 className="text-2xl font-bold mb-2">{post.title}</h2>
+          <div className="text-sm text-gray-600 mb-4">{post.category} • Posted by {post.user?.name || 'Unknown'}</div>
+        </div>
+        {currentUser && post.user && currentUser._id === post.user._id && (
+          <div className="flex gap-2">
+            <button onClick={handleEdit} className="px-2 py-1 bg-yellow-400 text-white rounded">Edit</button>
+            <button onClick={handleDelete} className="px-2 py-1 bg-red-600 text-white rounded">Delete</button>
+          </div>
+        )}
+      </div>
       <p className="mb-4">{post.description}</p>
       <div className="mb-4"><strong>Contact:</strong> {post.contact}</div>
 

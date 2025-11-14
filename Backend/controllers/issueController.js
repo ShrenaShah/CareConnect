@@ -39,6 +39,19 @@ exports.getIssues = async (req,res) => {
   }
 }
 
+// Search issues by title only
+exports.searchByTitle = async (req, res) => {
+  try{
+    const { title } = req.query
+    if(!title) return res.status(400).json({ message: 'Title query parameter is required' })
+    const issues = await Issue.find({ title: { $regex: title, $options: 'i' } }).populate('user','name email city').sort({ createdAt: -1 })
+    return res.json(issues)
+  }catch(err){
+    console.error(err)
+    return res.status(500).json({ message: 'Server error', error: err.message })
+  }
+}
+
 exports.getIssueById = async (req,res) => {
   try{
     const issue = await Issue.findById(req.params.id).populate('user','name email city')

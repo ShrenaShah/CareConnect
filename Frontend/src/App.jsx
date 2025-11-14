@@ -22,6 +22,7 @@ export default function App(){
           <Route path="/dashboard" element={<RequireAuth><Dashboard/></RequireAuth>} />
           <Route path="/posts" element={<Posts/>} />
           <Route path="/posts/create" element={<RequireAuth><CreatePost/></RequireAuth>} />
+          <Route path="/posts/edit/:id" element={<RequireAuth><CreatePost/></RequireAuth>} />
           <Route path="/posts/:id" element={<PostDetail/>} />
         </Routes>
       </main>
