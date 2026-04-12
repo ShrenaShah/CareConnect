@@ -82,5 +82,5 @@ CareConnect transforms community management from a passive experience into an ac
 -   **Mobile Integration**: Transitioning the responsive web app into a Progressive Web App (PWA) or Flutter-based mobile solution.
 
 ---
-**Project Developed by:** [Your Name / Sujal]
+**Project Developed by:** [Your Name / Shrena]
 **Internship Term:** [Current Term]
