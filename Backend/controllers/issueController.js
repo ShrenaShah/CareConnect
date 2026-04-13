@@ -33,7 +33,7 @@ exports.createIssue = async (req,res) => {
     const { title, category, description, contact } = req.body
     if(!title || !category || !description || !contact) return res.status(400).json({ message: 'All fields are required' })
     let imageUrl = ''
-    if(req.file) imageUrl = await uploadToCloudinary(req.file.path)
+    if(req.file) imageUrl = await uploadToCloudinary(req.file.buffer)
     const issue = await Issue.create({ title, category, description, contact, image: imageUrl, user: req.user._id })
     return res.status(201).json(issue)
   }catch(err){
@@ -173,7 +173,7 @@ exports.updateIssue = async (req,res) => {
     if(!issue) return res.status(404).json({ message: 'Issue not found' })
     if(issue.user.toString() !== req.user._id.toString()) return res.status(403).json({ message: 'Forbidden' })
     if(req.file){
-      issue.image = await uploadToCloudinary(req.file.path)
+      issue.image = await uploadToCloudinary(req.file.buffer)
     }
     issue.title = req.body.title || issue.title
     issue.category = req.body.category || issue.category
